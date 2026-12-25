@@ -9,7 +9,7 @@ function trouver<T extends HTMLElement>(selecteur: string): T {
 }
 
 const zoneCatalogue = trouver<HTMLDivElement>("#catalogue");
-const listePanier = trouver<HTMLUListElement>("#ligne-panier");
+const listePanier = trouver<HTMLUListElement>("#lignes-panier");
 const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
