@@ -24,11 +24,11 @@
             <option value="maison">Maison</option>
           </select>
           <select id="tri">
-  <option value="aucun">Ordre du catalogue</option>
-  <option value="prix-croissant">Prix croissant</option>
-  <option value="prix-decroissant">Prix décroissant</option>
-  <option value="nom">Nom (A à Z)</option>
-</select>
+            <option value="aucun">Ordre du catalogue</option>
+            <option value="prix-croissant">Prix croissant</option>
+            <option value="prix-decroissant">Prix décroissant</option>
+            <option value="nom">Nom (A à Z)</option>
+          </select>
         </div>
         <div id="catalogue" class="grille"></div>
       </section>
@@ -38,7 +38,15 @@
         <ul id="lignes-panier"></ul>
         <p id="panier-vide">Votre panier est vide.</p>
         <button type="button" id="vider">Vider le panier</button>
-        <p class="total">Total : <strong id="total">0 F CFA</strong></p>
+        <form id="form-promo">
+          <input type="text" id="code-promo" placeholder="Code promo" />
+          <button type="submit">Appliquer</button>
+        </form>
+        <p id="message-promo"></p>
+        <p>Sous-total : <span id="sous-total"></span></p>
+        <p>Remise : <span id="remise"></span></p>
+        <p>Livraison : <span id="livraison"></span></p>
+        <p class="total">Total : <strong id="total"></strong></p>
       </aside>
     </main>
 
