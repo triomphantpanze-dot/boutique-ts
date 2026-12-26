@@ -1,7 +1,8 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
 import { formatPrix } from "./outils.ts";
-import type { Produit } from "./types.ts";
+import { ajouterAuPanier, retirerDuPanier, nombreArticles, totalPanier } from "./panier.ts";
+import type { LignePanier, Produit } from "./types.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
@@ -17,6 +18,31 @@ const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
+
+let panier: LignePanier[] = [];
+
+function creerLignePanier(ligne: LignePanier): HTMLLIElement {
+  const li = document.createElement("li");
+  const montant = ligne.produit.prix * ligne.quantite;
+  li.textContent = `${ligne.quantite} x ${ligne.produit.nom} : ${formatPrix(montant)} `;
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.textContent = "Retirer";
+  bouton.addEventListener("click", () => {
+    panier = retirerDuPanier(panier, ligne.produit.id);
+    afficherPanier();
+  });
+
+  li.append(bouton);
+  return li;
+}
+
+function afficherPanier(): void {
+  listePanier.replaceChildren(...panier.map(creerLignePanier));
+  zoneTotal.textContent = formatPrix(totalPanier(panier));
+  compteur.textContent = String(nombreArticles(panier));
+}
 
 function creerCarte(produit: Produit): HTMLElement {
   const carte = document.createElement("article");
@@ -36,6 +62,10 @@ function creerCarte(produit: Produit): HTMLElement {
     bouton.textContent = "Épuisé";
     bouton.disabled = true;
   }
+  bouton.addEventListener("click", () => {
+    panier = ajouterAuPanier(panier, produit);
+    afficherPanier();
+  });
 
   carte.append(titre, prix, bouton);
   return carte;
@@ -46,6 +76,6 @@ function afficherCatalogue(): void {
 }
 
 afficherCatalogue();
+afficherPanier();
 
-// Provisoire : évite les erreurs "variable inutilisée" jusqu'aux étapes 8 et 9
-console.log(listePanier, zoneTotal, compteur, champRecherche, filtreCategorie);
+console.log(champRecherche, filtreCategorie);
